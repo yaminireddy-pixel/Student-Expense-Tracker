@@ -1,34 +1,38 @@
 
-expenses = []
+import json
+import os
+
+FILE = "expenses.json"
+
+def load_expenses():
+    if os.path.exists(FILE):
+        with open(FILE, "r") as f:
+            return json.load(f)
+    return []
+
+expenses = load_expenses()
 
 def add_expense():
-    name = input("Enter expense name: ")
-    amount = float(input("Enter amount in Rs: "))
-
+    name = input("Expense name: ")
+    amount = float(input("Amount: "))
     expenses.append({"name": name, "amount": amount})
-    print("Expense added successfully!")
+    save_expenses()
+    print("Expense saved!")
+
+def save_expenses():
+    with open(FILE, "w") as f:
+        json.dump(expenses, f, indent=4)
 
 def view_expenses():
-    if not expenses:
-        print("No expenses found.")
-        return
-
-    print("\nYour Expenses:")
-    for expense in expenses:
-        print(f"{expense['name']} - Rs. {expense['amount']}")
+    for e in expenses:
+        print(f"{e['name']} - Rs.{e['amount']}")
 
 def total_expenses():
-    total = sum(expense["amount"] for expense in expenses)
-    print(f"Total Expenses: Rs. {total}")
+    print("Total: Rs.", sum(e["amount"] for e in expenses))
 
 while True:
-    print("\n===== STUDENT EXPENSE TRACKER =====")
-    print("1. Add Expense")
-    print("2. View Expenses")
-    print("3. Total Expenses")
-    print("4. Exit")
-
-    choice = input("Enter your choice: ")
+    print("\n1. Add Expense\n2. View Expenses\n3. Total\n4. Exit")
+    choice = input("Choice: ")
 
     if choice == "1":
         add_expense()
@@ -37,7 +41,4 @@ while True:
     elif choice == "3":
         total_expenses()
     elif choice == "4":
-        print("Thank you for using Expense Tracker!")
         break
-    else:
-        print("Invalid choice. Try again.")
