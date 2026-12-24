@@ -1,32 +1,64 @@
+
+
 \# Student Expense Tracker
 
 
 
-A simple Python project to track student expenses.
+A Python-based desktop application to manage and analyze personal expenses.
 
 
 
 \## Features
 
-\- Add expenses
+\- Add and manage daily expenses
 
-\- View expenses
+\- Expense categorization
 
-\- Calculate total expenses
+\- Automatic JSON data storage
+
+\- Monthly budget tracking and alerts
+
+\- Monthly expense reports
+
+\- Expense distribution pie chart
+
+\- Export expense reports to CSV
+
+\- Interactive desktop GUI
 
 
 
-\## Technology
+\## Technologies Used
 
 \- Python
 
-\- Git
+\- Tkinter
 
-\- GitHub
+\- Matplotlib
+
+\- JSON
+
+\- CSV
+
+\- Git \& GitHub
 
 
 
-\## Run
+\## Installation
+
+
+
+Install Matplotlib:
+
+
+
+pip install matplotlib
+
+
+
+\## Run Application
+
+
 
 python expense\_tracker.py
 
@@ -35,4 +67,6 @@ python expense\_tracker.py
 \## Author
 
 Yamini Reddy
+
+
 
